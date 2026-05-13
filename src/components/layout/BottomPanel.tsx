@@ -28,9 +28,7 @@ export function BottomPanel() {
 
   return (
     <div className="flex h-8 items-center border-t border-tv-border bg-tv-panel px-2 text-[11px]">
-      {/* Left: market stats */}
       <div className="flex items-center gap-0 overflow-x-auto">
-        <Stat label="O" value={t ? formatPrice(t.openPrice) : "—"} />
         <Stat
           label="H"
           value={t ? formatPrice(t.highPrice) : "—"}
@@ -42,8 +40,8 @@ export function BottomPanel() {
           valueClass="text-tv-red"
         />
         <Stat
-          label="C"
-          value={t ? formatPrice(t.lastPrice ?? t.highPrice) : "—"}
+          label="Último"
+          value={t ? formatPrice(t.lastPrice) : "—"}
         />
         <div className="mx-2 h-4 w-px bg-tv-border" />
         <Stat
@@ -56,7 +54,6 @@ export function BottomPanel() {
         <Stat label="Vol USDT" value={t ? formatVolume(t.quoteVolume) : "—"} />
       </div>
 
-      {/* Right: live dot */}
       <div className="ml-auto flex items-center gap-1.5 text-[10px] text-tv-text-dim">
         <span className="inline-flex h-1.5 w-1.5 animate-pulse rounded-full bg-tv-green" />
         <span>Binance · Live</span>
